@@ -4,6 +4,27 @@
 
 > ⚠️ **仅用于你本人拥有的设备、卡片与已获授权的场景。** 门禁卡 UID 是 bearer credential；仓库中所有 UID、AID、设备标识均为示例/占位值，请勿提交真实卡片数据。
 
+## 用途（Purpose）
+
+本仓库解决一个很具体的问题：**自己手机钱包里已经存好的门禁卡没有实体卡/读卡器时，如何把它复刻到自己的备用 CUID 魔术卡上，并支持批量制作。**
+
+典型使用场景：
+
+- **个人备用卡 / 家人用卡**：手机钱包（eSE）里已有一张能正常刷的门禁或电梯卡，想在备用 CUID 卡上复制一张，用于同一部电梯/同一扇门（本人或家人使用）；
+- **批量制作**：需要做多张自己的备用卡时，用 `batch-cloner` 连续贴卡自动写入 UID，不必逐张手动操作；
+- **技术研究 / 教学**：想了解 Android 钱包 Provider 权限、临时 root 的 uid 0 能力、`app_process` 环境依赖、MIFARE Classic block 0 结构与 CUID 魔术卡写入方式的工程师或安全研究者，可参考 `docs/writeup.md` 的完整复现流程与踩坑记录。
+
+**明确不包含：**
+
+- 不破解门禁系统、不推导密钥、不生成新的门禁凭证——只有你本来就拥有且能正常使用的卡 UID 才能被复刻；
+- 只对“仅校验 UID”的读头有效；如果读头还校验扇区数据，本仓库不涉及（也不提供 eSE 数据提取）；
+- 不绕过任何线上/云端鉴权；
+- 仓库中的全部 UID、AID、设备标识均为占位符，使用者需自行填入自己有权处理的卡片数据。
+
+**使用前提**：手机与卡片均为本人所有，或属于已获得明确授权的测试环境。
+
+> English: extract the UID of a MIFARE Classic access card stored in *your own* Android wallet (temporary root → query a permission-protected ContentProvider as uid 0 → read `card.uid`), then batch-clone that UID onto gen2 magic (CUID/FUID) cards for personal backup/duplicate use. For owned devices/cards or authorized testing only; UID-only readers only.
+
 ## 这套东西做了什么
 
 ```
