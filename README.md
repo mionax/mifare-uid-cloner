@@ -39,6 +39,7 @@ vivo 钱包（eSE 虚拟门禁卡）
 
 | 路径 | 作用 |
 |---|---|
+| `AGENTS.md` | **给 AI Agent 的一页操作说明（把仓库交给 Agent 时先读它）**；`CLAUDE.md` 与 `.github/copilot-instructions.md` 指向此文件 |
 | `batch-cloner/` | 纯 Android framework 的批量写卡 App：前台循环贴卡，自动写 block 0，重贴自动验证，计数并写日志 |
 | `vtool/` | `app_process` 小工具：以 uid 0 身份查 ContentProvider 并打印 Cursor（解决 root shell 无 App 身份的问题） |
 | `tools/export_root_env.sh` | 从 adb shell 导出 `app_process` 所需环境（`BOOTCLASSPATH` 等）供 root shell 导入 |
