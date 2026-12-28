@@ -7,6 +7,8 @@
 本仓库把 **用户自己的 Android 手机钱包里已存的 MIFARE Classic 门禁卡 UID** 读出来，并**写到用户自己的空白 CUID 魔术卡**（可批量）。
 只允许用于 **用户本人拥有/获授权的设备与卡片**；文档中的 UID（如 `11223344`）全部是占位符。
 
+**适用品牌**：钱包 UID 提取流程实测为 **vivo / iQOO 的 vivo 钱包（OriginOS）**；`batch-cloner` 写卡流程只依赖 Android NFC + CUID 魔术卡，任何品牌 Android 手机通用（小米/Redmi/OPPO/一加/荣耀/三星等均可，只要能拿到目标 UID）。其他品牌钱包的 Provider URI 不同，不要照抄 vivo 的包名/URI，需用 `dumpsys activity providers` 另行定位。
+
 ## 1. 先判断用户要做哪一步
 
 | 用户诉求 | 走哪条路 | 是否需要 root |

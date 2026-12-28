@@ -25,6 +25,14 @@
 
 > English: extract the UID of a MIFARE Classic access card stored in *your own* Android wallet (temporary root → query a permission-protected ContentProvider as uid 0 → read `card.uid`), then batch-clone that UID onto gen2 magic (CUID/FUID) cards for personal backup/duplicate use. For owned devices/cards or authorized testing only; UID-only readers only.
 
+## 适用品牌 / 系统（Keywords）
+
+- **钱包 UID 提取路线（`vtool` + Provider）实测适用**：**vivo / iQOO** 手机上的 **vivo 钱包**（OriginOS 17，钱包 5.4.8.0；测试机 vivo X Fold5）。其他 OriginOS / 钱包版本可以按 `docs/writeup.md` 用 `dumpsys activity providers` 重找 Provider URI。
+- **批量写卡路线（`batch-cloner`）品牌无关**：只要拿到 4 字节 UID、手上有 4 字节 UID 的 MIFARE Classic 1K 2 代魔术卡（CUID/FUID），任何带 NFC 的 Android 手机（vivo / iQOO / 小米 / Redmi / OPPO / 一加 / 荣耀 / 三星 / 原生 Android 等）都能用；不依赖 root，也不依赖钱包 App。
+- **不直接适用**：小米钱包、华为钱包、OPPO/一加钱包、荣耀卡包等——它们的虚拟门禁卡实现和 Provider 权限模型不同，`vtool` 的钱包 Provider URI 需要重找；但拿到 UID 之后的写卡部分仍然通用。
+
+> 关键词：vivo、iQOO、OriginOS、vivo 钱包、门钥匙、eSE、MIFARE Classic、CUID、FUID、魔术卡、UID 克隆、批量写卡、NFC、Android、门禁卡、电梯卡
+
 ## 这套东西做了什么
 
 ```

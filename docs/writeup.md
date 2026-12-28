@@ -195,7 +195,8 @@ block0 = 11223344440804006263646566676869
 
 ## 8. 参考
 
-- Chillet's Laboratory：`https://github.com/MVN123123123123123/chillets-laboratory`
-- MIFARE Classic Tool：`https://github.com/ikarus23/MifareClassicTool`
-- NXP MIFARE Classic 数据手册（block 0 / BCC / SAK / ATQA 定义）
-- AOSP：`frameworks/base/cmds/content`、`ActivityManager.checkComponentPermission`、`ContentProvider.Transport` 对各代 `IContentProvider.query` 的适配
+- 参考第三方：Chillet's Laboratory（`https://github.com/MVN123123123123123/chillets-laboratory`）、MIFARE Classic Tool（`https://github.com/ikarus23/MifareClassicTool`）。
+
+---
+
+关键词 / Keywords：**vivo、iQOO、OriginOS、vivo 钱包、门钥匙、eSE、MIFARE Classic、CUID、FUID、魔术卡、UID 克隆、批量写卡、NFC、Android、门禁卡、电梯卡**
